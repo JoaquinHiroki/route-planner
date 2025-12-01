@@ -17,7 +17,6 @@ ext_modules = [
         'route_planner_cpp',
         ['cpp_core/bindings.cpp', 'cpp_core/kdtree.cpp', 'cpp_core/pathfinding.cpp'],
         include_dirs=[
-            # Path to pybind11 headers
             get_pybind_include(),
             'cpp_core'
         ],
@@ -59,7 +58,7 @@ class BuildExt(build_ext):
         link_opts = self.l_opts.get(ct, [])
         if ct == 'unix':
             opts.append('-DVERSION_INFO="%s"' % self.distribution.get_version())
-            opts.append('-std=c++17') # Use C++17
+            opts.append('-std=c++17')
             if has_flag(self.compiler, '-fvisibility=hidden'):
                 opts.append('-fvisibility=hidden')
         elif ct == 'msvc':
